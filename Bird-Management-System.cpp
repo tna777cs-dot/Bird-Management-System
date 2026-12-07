@@ -21,6 +21,15 @@ class operations {
             size = 0;
         }
 
+        ~operations() {
+            Node* current = head;
+            while (current != nullptr) {
+                Node* temp = current;
+                current = current->next;
+                delete temp;
+            }
+        }
+
         void Insertion(string name, int position) {
             Node* newNode = new Node;
             newNode->name = name;
